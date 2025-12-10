@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Consultas | Parabellum</title>
+<link rel="stylesheet" href="contact_form.css">
+</head>
+
+<body>
+    <div class="container">
+      <h1>Dejanos tu consulta</h1>
+<!--Formulario de contacto-->
+      <form class="contact-form" action="https://formspree.io/f/xyzrpwwp" method="POST">
+        <div class="field">
+<!--Campos del formulario-->
+          <label for="name">Nombre de usuario:</label>
+          <input type="text" id="name" name="name" required placeholder="ej: zaon98">
+        </div>
+
+        <div class="field">
+          <label for="email">Correo electrónico:</label>
+          <input type="email" id="email" name="email" required placeholder="ej: sofiaperez@gmail.com">
+        </div>
+
+        <div class="field">
+          <label for="message">Consulta:</label>
+          <textarea id="message" name="message" rows="5" required placeholder="Escribi tu consulta en esta seccion"></textarea>
+        </div>
+<!--Boton de enviar-->
+        <div class="field">
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+</div>
+<!--Script para que cuando el formulario se envie, salga una ventana avisando al usuario que fue enviado-->
+<script>
+  const form = document.querySelector(".contact-form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const res = await fetch(form.action, {
+      method: form.method,
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      alert("¡Tu consulta ha sido enviada! Pronto nos estaremos contactando.");
+      form.reset();
+    } else {
+      alert("Hubo un error al enviar. Intenta nuevamente.");
+    }
+  });
+</script>
+</body>
+</html>

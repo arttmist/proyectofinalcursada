@@ -1,0 +1,182 @@
+body {
+font-family: vecna-bold;
+background: linear-gradient(135deg, #6d0c0c, #19191a);
+min-height: 100vh;
+display:flex;
+align-items: center;
+justify-content: center;
+margin: 100px;
+opacity: 0;                      /* Estilos para la animación de entrada */
+animation: fadeInAnimation 3s ease forwards;
+}
+
+@keyframes fadeInAnimation {
+to {
+opacity: 1;
+}
+}
+
+@font-face{
+font-family:'vecna-bold';
+src: url(./fonts/vecna-bold.otf) format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+            
+.container{
+background: rgba(17, 17, 17, 0.55);
+backdrop-filter: blur(10px);
+padding: 10px 30px;
+width: 100%;
+max-width: 380px;
+border-radius: 20px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+display: flex;
+flex-direction: column;
+align-items: stretch;
+box-sizing: border-box;
+}
+
+
+.container h1{
+text-align: center;
+margin-bottom: 20px;
+color: #fffcfc;
+}
+
+.container p{
+text-align: center;
+margin-bottom: 25px;
+color: #ffffff;
+font-size: 14px;
+}
+
+.created-account{
+display: flex;
+flex-direction: column;
+gap: 10px;
+width: 100%;
+}
+
+.created-account label{
+font-size: 14px;
+margin-bottom: 0; 
+color: #ffffff;
+line-height: 1.2;
+
+}
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 4px; 
+}
+
+.created-account input,
+.created-account select{
+width: 100%;
+padding: 8px;
+border: none;
+border-radius: 12px;
+background-color: rgba(255,255,255,0.9);
+box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+outline: none;
+transition: 0.3s;
+}
+
+/* estilos para alinear el checkbox */
+.field.checkbox label {
+display: flex;
+align-items: flex-start;
+gap: 8px;
+}
+
+.field.checkbox input[type="checkbox"] {
+margin-top: 2px;
+}
+
+.created-account button{
+width: 105%;
+padding: 10px;
+border-radius: 12px;
+border: none;
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+color: white;
+font-family: vecna-bold;
+font-size: 17px;
+cursor: pointer;
+transition: background 0.3s;
+}
+
+.created-account button:hover {
+background-color: #b81e1e;
+}
+
+.created-account label input[type="checkbox"] {
+width: auto;
+margin-right: 6px;
+}
+
+a {
+color: #b40808;
+text-decoration: none;
+}
+
+p a:hover {
+text-decoration: underline;
+}
+
+
+/* Tablets y pantallas medianas */
+@media (max-width: 992px) {
+body {
+    margin: 40px; 
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.container {
+max-width: 90%;
+padding: 15px 20px;
+}
+
+.created-account button {
+width: 100%; 
+font-size: 20px;
+}
+}
+
+/* Celulares y pantallas pequeñas */
+@media (max-width: 576px) {
+body {
+margin: 20px; 
+flex-direction: column;
+justify-content: flex-start;
+}
+
+.container {
+max-width: 100%;
+width: 100%;
+padding: 20px;
+margin: 0 auto;
+border-radius: 15px;
+}
+
+.created-account input,
+.created-account select,
+.created-account button {
+width: 100%;
+font-size: 15px;
+padding: 10px;
+}
+
+.container h1 {
+font-size: 40px;
+}
+
+.container p,
+.created-account label {
+font-size: 16px;
+}
+}

@@ -1,0 +1,708 @@
+/* estilo para alinear toda la pagina en general*/
+*{  
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+/*Para que cuando cargue la pagina, lo haga lentamente*/
+.fade {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Estilos para el header en general */
+#page-head {
+position: sticky;
+top:0px;
+width: 100%;
+background-color: #111;
+padding: 25px 20px;
+box-sizing: border-box;
+z-index: 1000;
+}
+
+/* Nav principal (registro) */
+nav.registro {
+display: flex;
+align-items: center;
+justify-content: center;
+flex-wrap: wrap; 
+}
+
+/* Buscador de productos */
+.nav-left {
+flex: 1 1 150px;
+margin-right: auto;
+}
+
+.nav-left-wrapper {
+display: flex;
+align-items: center;
+gap: 100px; 
+}
+
+.nav-left input {
+width: 450px;
+padding: 9px 10px;
+border-radius: 10px;
+border: none;
+font-size: 14px;
+}
+
+/*Estilos para posicionar la lupa dentro del buscador*/
+.searcher {
+position: relative;        
+display: inline-block;
+}
+
+.searcher input {
+padding: 10px 15px 10px 35px;  /* deja espacio a la izquierda para la lupa */
+font-size: 16px;
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+.searcher i {
+position: absolute;
+left: 10px;               /* separación del borde izquierdo */
+top: 50%;                  /* centrar verticalmente */
+transform: translateY(-50%);
+color: #666;
+font-size: 16px;
+pointer-events: none;      /
+} 
+
+
+/* Centrar el titulo al medio */
+.nav-center {
+flex: 2 1 200px;
+text-align: center;
+transform: translateX(-50%);
+}
+
+/* Declaracion de las fuentes */
+@font-face{
+font-family:'thelastkingdom';
+src: url(./fonts/the-last-kingdom.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'vecna-bold';
+src: url(./fonts/vecna-bold.otf) format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'Montserrat-Regular';
+src: url(./fonts/Montserrat-Regular.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+
+/*Estilos para el titulo*/
+.nav-center h1 {
+color: white;
+margin: 0;
+font-size: 50px;
+font-family:vecna-bold;
+}
+
+/* Botones de log in, registro y mi carrito */
+.nav-right {
+flex: 1 1 150px;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+margin-left: auto;
+}
+
+.nav-right ul {
+list-style: none;
+display: flex;
+gap: 0px;
+margin: 0;
+padding: 0;
+}
+
+.nav-right .boton {
+margin-left: 20px;
+background-color: #333;
+color: white;
+padding: 10px 20px;
+border-radius: 10px;
+text-decoration: none;
+font-size: 18px;
+transition: 2s;
+font-family:vecna-bold;
+display: inline-flex;
+align-items: center;
+line-height: 1;
+white-space: nowrap; 
+}
+
+.nav-right .boton:hover {
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+}
+
+/*Estilos para el menu  */
+.menu-horizontal {
+position: sticky;
+top:100px;
+width: 100%;
+z-index: 999;
+background-color: #111;        
+border-top: 1px solid #333;    /* linea arriba */
+border-bottom: 1px solid #333; /* linea abajo */
+}
+
+.menu-horizontal .main-menu {
+display: flex;
+justify-content: space-evenly; 
+align-items: center;
+list-style: none;
+margin: 0;
+padding: 1rem 0;
+}
+
+.menu-horizontal .main-menu li {
+margin: 0;
+padding: 0;
+}
+
+.menu-horizontal .main-menu a {
+color: white;                   
+text-decoration: none;
+font-weight: bold;
+font-family: vecna-bold;
+font-size: 1.5rem;
+padding: 0.5rem 1rem;           
+transition: 0.5s ease;          
+}
+
+.menu-horizontal .main-menu a:hover {
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+border-radius: 10px;
+transform: scale(1.05);         
+}
+
+/*Estilos para el contenedor despues del menu */
+.hero {
+position: relative;
+width: 100%;
+height: 70vh; 
+min-height: 400px;
+overflow: hidden;
+}
+
+/* Fondo del contenedor */
+.hero-bg {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover; /* llena el contenedor */
+z-index: 1;
+}
+
+/* Estilos del texto que esta arriba de la imagen */
+.hero-content {
+position: relative; /* encima del fondo */
+z-index: 2;
+text-align: center;
+color: white;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+height: 100%;
+padding: 0 20px;
+background: rgba(0,0,0,0.3); 
+}
+
+.hero-content h2 {
+font-size: 3rem;
+margin-bottom: 10px;
+text-shadow: 2px 5px 1px rgba(0,0,0,0.7); /* sombra negra semitransparente */
+}
+
+.hero-content p {
+font-size: 1.5rem;
+font-family: vecna-bold;
+margin-bottom: 20px;
+text-shadow: 2px 5px 3px rgba(0,0,0,0.7);
+}
+
+/*Estilos del boton que esta arriba de la imagen*/
+.hero-button {
+padding: 12px 30px;
+background-color: #3a3f37;
+color: white;
+text-decoration: none;
+border-radius: 10px;
+font-weight: bold;
+transition: transform 0.25s ease, background 0.3s;
+font-family: vecna-bold;
+font-size: 1.2rem;
+}
+
+.hero-button:hover {
+transform: translateY(2px);
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+}
+
+/* Estilos del main en general */
+#content-main{
+padding: 10px;
+background-color: rgb(12, 12, 12);
+}
+
+/* estilos del h2 */
+h2{
+font-family: vecna-bold;
+font-size: 2em;
+text-align: center;
+color: #fff;
+padding: 20px;
+}
+
+/* estilos para las tarjetas de articulos */
+.carousel-container {
+position: relative;
+max-width: 1200px;
+margin: auto;
+overflow: hidden;
+padding: 20px 70px;        /* espacio lateral para los botones */
+box-sizing: border-box;
+background: rgba(0,0,0,0.02);
+}
+
+.carousel {
+display: flex;
+gap:1rem;
+scroll-behavior: smooth;
+overflow-x: scroll;     
+overflow-y: hidden;     
+padding: 20px 20px;
+scrollbar-width: none; 
+}
+
+.carousel::-webkit-scrollbar {
+display: none;
+}
+
+.card {
+width: 260px; 
+flex: 0 0 auto;                  
+background: #111111;
+border-radius: 8px;     
+box-shadow: 0 4px 8px rgba(36, 35, 35, 0.2);
+text-align: center;
+box-sizing: border-box;
+padding: 15px;
+transition: transform 0.3s ease;
+flex-shrink: 0;
+}
+
+.card:hover{
+transform: scale(1.05);
+box-shadow: 0 0 15px #2e0303;
+}
+
+.card img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+aspect-ratio: 4 / 3; 
+border-radius: 8px 8px 0 0;
+}
+
+.card h3 {
+margin: 10px 0;
+font-family: vecna-bold;
+color:#b40808
+}
+
+.card p {
+font-size: 17px;
+color: #fffdfd;
+font-family: vecna-bold;
+}
+
+.card .price {
+font-size: 1rem;
+color: #e0e0e0;
+font-family: vecna-bold;
+margin: 10px 0;
+}
+
+.card button {
+display: inline-block;
+margin-top: 10px;
+padding: 10px 15px;
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+color: #ffffff;
+text-decoration: none;
+border-radius: 10px;
+}
+
+.card:hover{
+transform: scale(1.08);
+}
+
+/* Botones del carrusel */
+.btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent; /* 🔥 solo flecha */
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+    cursor: pointer;
+    border-radius: 50%;
+    z-index: 30;
+}
+
+.btn.left { left: 20px; }
+.btn.right { right: 10px; }
+
+/* estilos para el section de info y boton de descarga */
+
+#info-us{
+background-image: url(./images/imghome/sparkles.gif);
+background-size: cover;
+background-position: center;
+padding-bottom: 50px;
+font-family: vecna-bold;
+}
+
+h4{
+font-size: 3em;
+padding-top: 70px;
+padding-bottom: 70px;
+color: rgb(212, 203, 202);
+text-align: center;
+}
+
+p.first{
+color: #ccc8c8;
+text-align: center;
+padding-bottom: 100px;
+}
+
+.btn-download{
+display: block;
+margin: 20px auto 40px auto;
+padding: 1em 2em;
+background: #333;
+color: #fff;
+border-radius: 1em;
+font-family: vecna-bold;
+font-size: 1.2em;
+transition: transform 0.6s ease;
+}
+
+.btn-download:hover{
+transform: scale(1.1);
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+}
+
+/*Estilos para el footer*/
+
+#footer-page{
+display: flex;                 /* organiza los divs en fila */
+justify-content: space-between; /* separa las secciones a lo largo del ancho */
+align-items: flex-start;       /* alinea el contenido al inicio */
+flex-wrap: wrap;               
+padding: 20px;
+background-color: rgb(20,20,20);
+color: white;
+font-family: vecna-bold;
+font-size: 1.2em;
+}
+
+#footer-page > div {
+flex: 1 1 30%;   
+margin: 10px;
+}
+
+.payment-icons{
+display: flex;            
+gap: 20px;                
+justify-content: flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons{
+display: flex;            
+gap: 20px;                
+justify-content:flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons img {
+filter: brightness(0) invert(1);     
+transition: 0.3s ease;
+}
+
+.footer-sub a{
+color:#b40808;
+text-decoration:underline;
+}
+
+#footer-page .footer-copyright {
+flex: 1 1 100%;
+text-align: center;
+margin-top: 20px;
+border-top: 1px solid #444; 
+padding-top: 10px;
+font-size: 14px;
+}
+
+/*pantallas medianas */
+@media (max-width: 992px) {
+#page-head { 
+position: static; 
+top: auto; 
+padding: 20px; 
+}
+
+.nav-left-wrapper { 
+  gap: 20px; 
+}
+.nav-left input { 
+  width: 280px; 
+}
+
+.nav-center h1 { 
+  font-size: 40px; 
+}
+
+.nav-right { 
+justify-content: center; 
+}
+
+.nav-right .boton { 
+  font-size: 16px; 
+  padding: 10px 16px; 
+  margin-left: 12px; 
+}
+
+.menu-horizontal { 
+position: static; top: auto; 
+}
+
+.menu-horizontal .main-menu {
+flex-wrap: wrap;
+gap: 12px;
+padding: 0.8rem 1rem;
+justify-content: center;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.3rem;
+padding: 0.5rem 0.8rem;
+border-radius: 6px;
+}
+
+  .hero-content h2 {
+    font-size: 2.2rem;
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+  }
+
+  .card {
+    width: 200px;
+  }
+
+#footer-page {
+gap: 16px;
+padding: 18px;
+}
+ 
+#footer-page > div {
+flex: 1 1 45%;
+margin: 8px;
+}
+  
+.payment-icons,
+.social-icons {
+justify-content: center;
+gap: 16px;
+}
+  
+.footer-copyright {
+flex: 1 1 100%;
+margin-top: 16px;
+font-size: 13px;
+}
+  }
+
+
+/*pantallas pequeñas*/
+@media (max-width: 576px) {
+  #page-head { 
+  position: static; 
+  top: auto; 
+  padding: 16px; 
+}
+
+nav.registro {
+display: grid;
+grid-template-areas:
+  "buscador"
+  "logo"
+  "botones";
+justify-items: center;
+gap: 10px;
+}
+  
+.nav-left-wrapper { 
+grid-area: buscador; 
+width: 100%; 
+display: flex; 
+justify-content: center; 
+}
+  
+.nav-left input,
+.searcher input {
+width: 90vw;
+max-width: 600px;
+font-size: 14px;
+padding: 8px 12px 8px 30px;
+}
+
+.searcher i {
+font-size: 14px;
+left: 8px;
+}
+  
+.nav-center { 
+grid-area: logo;
+text-align: center; 
+}
+  
+.nav-center h1 { 
+  font-size: 25px; 
+}
+
+.nav-right { 
+grid-area: botones; 
+width: 100%; 
+display: flex; 
+justify-content: center; 
+}
+
+.nav-right ul {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 8px;
+}
+  
+.nav-right .boton {
+font-size: 12px;
+padding: 8px 12px;
+margin-left: 0;
+border-radius: 8px;
+}
+
+
+.menu-horizontal { 
+  position: static; 
+  top: auto; 
+}
+
+.menu-horizontal .main-menu {
+flex-direction: column;
+align-items: center;
+gap: 10px;
+padding: 0.8rem;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.1rem;
+padding: 0.5rem 0.8rem;
+width: 100%;
+text-align: center;
+border-radius: 8px;
+}
+
+  .hero {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .hero-content h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .hero-button {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  .carousel-container {
+    padding: 10px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 280px;
+    margin: auto;
+  }
+
+#footer-page {
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 14px;
+padding: 14px;
+font-size: 1.05em;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+margin: 8px 0;
+}
+  
+.payment-icons,
+.social-icons {
+justify-content: center;
+gap: 14px;
+flex-wrap: wrap;
+}
+
+.footer-sub { 
+  font-size: 0.95em; 
+}
+
+.footer-copyright {
+margin-top: 12px;
+font-size: 12px;
+border-top: 1px solid #444;
+padding-top: 8px;
+}
+}

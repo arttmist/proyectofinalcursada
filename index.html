@@ -1,0 +1,185 @@
+<!--El doctype indica la version de html que estamos usando-->
+<!DOCTYPE html>
+<html lang="es">
+<!--definimos metadatos, titulos, links, css, js. Boton de iniciar sesion y de registrarse--> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parabellum</title>   
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./images/icons/icon-drag.jpg" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">    
+</head>
+
+<!--Cuerpo de toda la pagina-->
+<body>
+<!--Parte de arriba de la pagina, donde esta el titulo, el buscador, y los botones de log in,registro y el carrito-->
+<header id="page-head" class="fade">
+<!--Buscador de articulos-->
+<nav class="registro">
+    <div class="nav-left-wrapper">
+        <div class="nav-left">
+            <div class="searcher fade">
+                <input type="text" id="buscar" placeholder="buscar productos">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div> 
+    </div>
+
+<!--Titulo de la pagina-->
+    <div class="nav-center fade">
+        <h1>PARABELLUM</h1>
+    </div> 
+
+<!--Botones de registro, log in y mi carrito-->        
+    <div class="nav-right fade">
+        <ul class="loading">
+            <li><a class = "boton" href="sign-in.html">Iniciar Sesión</a></li>
+            <li><a class = "boton" href="sign-up.html">Registrarse</a></li>
+            <li><a class = "boton" href="cart.html">Mi carrito</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+
+<!--menu de navegacion del contenido de la pagina-->
+<nav class="menu-horizontal">
+    <ul class="main-menu" id="menu"> 
+        <li class="home"><a href="index.html">Inicio</a></li>
+        <li class="merch"><a href="merchandising.html">Merchandising</a></li>
+        <li class="download"><a href="#info-us">Descargar Juego</a></li>  
+        <li class="about-us"><a href="">Sobre nosotros</a></li>
+        <li class="contact"><a href="contact-form.html">Contactanos</a></li>
+        <li class="FAQ"><a href="FAQ.html">Preguntas Frecuentes</a></li>
+    </ul> 
+</nav>
+
+<!--Seccion donde esta la imagen, texto y boton de jugar-->
+<section class="hero fade">
+<img class="hero-bg" src="./images/imghome/drogon.gif" alt="Fondo hero" />
+    <div class="hero-content fade">
+        <h2>PARABELLUM</h2>
+            <p>Únete a otros exploradores para conquistar tierras y criaturas en este MMORPG en primera persona de mundo abierto.
+                <br>Ábrete camino construyendo tus armas y descubriendo nuevas artes mágicas<br>
+            </p>
+            <a href="#" class="hero-button">JUGAR AHORA</a>
+    </div>
+</section>
+
+<!--Seccion donde se muestran algunos articulos disponibles en la tienda-->
+<main id="content-main" class="fade">  
+    <h2><strong>VISITA A NUESTRO MERCANTE DE ARTÍCULOS MÍTICOS</strong></h2>
+        <div class="carousel-container">
+            <button class="btn left" onclick="moveSlide(-1)">‹</button>
+                <div class="carousel" id="carousel">
+                    <div class="card">
+                    <img src="./images/merchandising/gargantilla-dragon.jpg" alt="gargantilla dragon">    
+                        <h3>GARGANTILLA DRAGON</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto1">Comprar ahora</button>
+                    </div>
+                    <div class="card">
+                    <img src="./images/merchandising/figura-accion.jpg" alt="figura de accion">
+                        <h3>Figura de accion de campeon</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. </p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto2">Comprar ahora</button>
+                    </div>
+    
+                    <div class="card">
+                    <img src="./images/merchandising/anillo-tematico.jpg" alt="anillo tematico">
+                        <h3>Anillo tematico</h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto3">Comprar ahora</button>
+                    </div>
+    
+                    <div class="card"> 
+                    <img src="./images/merchandising/llavero-tematico.jpg" alt="llavero-tematico">
+                        <h3> Llavero tematico </h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto4">Comprar ahora</button>
+                    </div>          
+    
+                    <div class="card"> 
+                    <img src="./images/merchandising/peluche-dragon.jpg" alt="peluche dragon">
+                        <h3> Peluche de dragon rojo </h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto5">Comprar ahora</button>
+                    </div>
+
+                    <div class="card"> 
+                    <img src="./images/merchandising/caballero2.jpg" alt="caballero2">
+                        <h3> Llavero tematico </h3>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+                        <p class="price">$1.200</p>
+                        <button class="boton-comprar" data-id="producto6">Comprar ahora</button>
+                    </div> 
+                </div>
+            <button class="btn right" onclick="moveSlide(1)">›</button> 
+        </div>
+</main>
+
+<!--Section donde hay un poco de info sobre el juego y un boton para descargarlo-->
+<section id="info-us" class="fade"> 
+    <h4><strong>ELIGE A TU CAMPEÓN Y ARRASA EL MUNDO SIN PIEDAD</strong></h4>
+        <p class="first">Lorem ipsum dolor sit amet consectetur adipisicing elit. Corporis nemo inventore eligendi 
+        ullam nihil ipsa suscipit ipsum optio. Esse eligendi quaerat delectus vel voluptate eos ipsum? 
+        Eum atque maxime laborum?Lorem ipsum dolor sit amet, consectetur adipisicing elit. Similique 
+        voluptates voluptas tempora reprehenderit rerum odio at distinctio porro consequatur, tenetur 
+        quas inventore alias minima tempore accusamus, reiciendis, suscipit ipsa consequuntur.
+        Lorem, ipsum dolor sit amet consectetur adipisicing elit. Cumque laboriosam ratione voluptas, 
+        totam incidunt exercitationem mollitia, unde consequatur porro maxime facilis quas. Eius, placeat? Alias, officiis eaque? Tempora, fugit. Commodi?<br>
+        </p>
+    <button class="btn-download" onclick="window.location.href='#descarga'">Descargar ahora</button>
+</section>
+
+<!--El footer donde se encuentran las redes sociales, medios de pago, suscribirse a novedades y el copyright-->
+<footer id="footer-page" class="fade"> 
+<!--Div con los iconos de los medios de pago-->
+    <div class="footer-paid">
+        <p> MEDIOS DE PAGO</p>
+            <div class="payment-icons">
+                <img src="./images/icons/icons-express.png" alt="american express" width="40">
+                <img src="./images/icons/icon-visa.png" alt="visa" width="40">
+                <img src="./images/icons/icon-paypal.png" alt="paypal" width="40">
+            </div>
+    </div>
+    
+<!--Div con los iconos de las diferentes redes sociales-->
+    <div class="footer-rrss">
+        <p> NUESTRAS REDES SOCIALES</p>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/"  title="logotipo de instagram">
+                    <img src="./images/icons/icon-instagram.png" alt="icono de instagram" width="30">
+                </a>
+                <a href="https://facebook.com/" target="_blank">
+                    <img src="./images/icons/icon-facebook.png" alt="icono de facebook" width="30">
+                </a>
+                <a href="https://whatsapp.com/" target="_blank">
+                    <img src="./images/icons/icon-whatsapp.png" alt="icono de whatsapp" width="30">
+                </a>
+                <a href="https://discord.com/" target="_blank">
+                    <img src="./images/icons/icon-discord.png" alt="icono de discord" width="45 ">
+                </a>
+            </div>
+    </div>
+<!--Div con la subscripcion-->
+    <div class="footer-sub">
+        <p> SUSCRIBITE A NUESTRO NEWSLETER! <br>Recibí nuestras novedades y ofertas haciendo  
+        <a href="#">click aca</a> <br>
+        </p>
+    </div>
+<!--Div con el copyright y direccion de la empresa-->
+<div class="footer-copyright">
+    <p>&copy; 2025 arttmist. Todos los derechos reservados.</p>
+    <span class="footer-address"> Calle falsa 123, Buenos Aires</span>
+</div>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>
+

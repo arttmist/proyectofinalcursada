@@ -1,0 +1,506 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: #0a0a0a;
+color: #eee;
+line-height: 1.6;
+}
+
+/*Para que cuando cargue la pagina, lo haga lentamente*/
+.fade {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Declaracion de las fuentes */
+@font-face{
+font-family:'thelastkingdom';
+src: url(./fonts/the-last-kingdom.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'vecna-bold';
+src: url(./fonts/vecna-bold.otf) format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'Montserrat-Regular';
+src: url(./fonts/Montserrat-Regular.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+
+/* Estilos para el header en general */
+#page-head {
+position: sticky;
+top:0px;
+width: 100%;
+background-color: #111;
+padding: 25px 20px;
+box-sizing: border-box;
+z-index: 1000;
+}
+
+nav.registro {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap; 
+}
+
+/* Buscador de productos */
+.nav-left {
+flex: 1 1 150px;
+margin-right: 10px;
+}
+
+.nav-left-wrapper {
+display: flex;
+align-items: center;
+gap: 100px; 
+}
+
+.nav-left input {
+width: 400px;
+padding: 9px 10px;
+border-radius: 10px;
+border: none;
+font-size: 14px;
+}
+
+/*Estilos para posicionar la lupa dentro del buscador*/
+.searcher {
+position: relative;        
+display: inline-block;
+}
+
+.searcher input {
+padding: 10px 15px 10px 35px;  /* deja espacio a la izquierda para la lupa */
+font-size: 16px;
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+.searcher i {
+position: absolute;
+left: 10px;               /* separación del borde izquierdo */
+top: 50%;                  /* centrar verticalmente */
+transform: translateY(-50%);
+color: #666;
+font-size: 16px;
+pointer-events: none;     
+} 
+
+/* Centrar el titulo al medio */
+.nav-center {
+flex: 2 1 200px;
+text-align: center;
+}
+
+/*Estilos para el titulo*/
+.nav-center h1 {
+color: white;
+margin: 0;
+font-size: 50px;
+font-family:vecna-bold;
+}
+
+/* Botones de log in, registro y mi carrito */
+.nav-right {
+flex: 1 1 150px;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+}
+
+.nav-right ul {
+list-style: none;
+display: flex;
+gap: 0px;
+margin: 0;
+padding: 0;
+}
+
+.nav-right .boton {
+margin-left: 20px;
+background-color: #3a3f37;
+color: white;
+padding: 10px 20px;
+border-radius: 10px;
+text-decoration: none;
+font-size: 18px;
+transition: 0.3s;
+font-family:vecna-bold;
+display: inline-flex;
+align-items: center;
+line-height: 1;
+white-space: nowrap; 
+}
+
+.nav-right .boton:hover {
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+}
+
+/*Estilos para el menu  */
+.menu-horizontal {
+position: sticky;
+top:100px;
+width: 100%;
+z-index: 999;
+background-color: #111;        
+border-top: 1px solid #333;    /* línea arriba */
+border-bottom: 1px solid #333; /*linea abajo*/
+}
+
+.menu-horizontal .main-menu {
+display: flex;
+justify-content: space-evenly; 
+align-items: center;
+list-style: none;
+margin: 0;
+padding: 1rem 0;
+}
+
+.menu-horizontal .main-menu li {
+margin: 0;
+padding: 0;
+}
+
+.menu-horizontal .main-menu a {
+color: white;                   
+text-decoration: none;
+font-weight: bold;
+font-family: vecna-bold;
+font-size: 1.5rem;
+padding: 0.5rem 1rem;           
+transition: 0.5s ease;          
+}
+
+.menu-horizontal .main-menu a:hover {
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+border-radius: 10px;
+transform: scale(1.05);        
+}
+
+/*Estilos para las FAQ*/
+.faq {
+max-width: 800px;
+margin: 3rem auto;
+padding: 2rem;
+background: #111;
+color: #eee;
+border-radius: 8px;
+box-shadow: 0 0 15px rgba(248, 2, 2, 0.3);
+}
+
+.faq h2 {
+text-align: center;
+margin-bottom: 2rem;
+font-size: 2.2rem;
+color: #ffffff; 
+font-family: vecna-bold;
+}
+
+.faq h3 {
+margin-top: 1.5rem;
+font-size: 1.3rem;
+color: #ffffff;
+font-family: vecna-bold;
+}
+
+.faq-item {
+margin-bottom: 1rem;
+border-bottom: 1px solid #333;
+}
+
+.faq-question {
+width: 100%;
+background: none;
+border: none;
+text-align: left;
+font-size: 1.1rem;
+padding: 0.8rem;
+cursor: pointer;
+color: #eee;
+transition: color 0.3s ease;
+position: relative;
+font-family: vecna-bold;
+}
+
+.faq-question::after {
+content: "+";
+position: absolute;
+right: 1rem;
+font-weight: bold;
+transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-question::after {
+content: "-";
+transform: rotate(180deg);
+}
+
+.faq-question:hover {
+color: #75110a;
+}
+
+.faq-answer {
+max-height: 0;
+overflow: hidden;
+opacity: 0;
+transition: max-height 0.5s ease, opacity 0.5s ease;
+padding: 0 0.8rem;
+font-family: vecna-bold;
+}
+
+.faq-item.active .faq-answer {
+max-height: 500px; 
+opacity: 1;
+padding: 0.8rem;
+}
+
+/*Estilos para el footer*/
+
+#footer-page{
+display: flex;                
+justify-content: space-between; 
+align-items: flex-start;       
+flex-wrap: wrap;               
+padding: 20px;
+background-color: rgb(20,20,20);
+color: white;
+font-family: vecna-bold;
+font-size: 1.2em;
+}
+
+#footer-page > div {
+flex: 1 1 30%;   
+margin: 10px;
+}
+
+.payment-icons{
+display: flex;            
+gap: 20px;               
+justify-content: flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons{
+display: flex;            
+gap: 20px;               
+justify-content:flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons img {
+filter: brightness(0) invert(1);    
+transition: 0.3s ease;
+}
+
+.footer-sub a{
+color: #b40808;
+text-decoration: underline
+}
+
+#footer-page .footer-copyright {
+flex: 1 1 100%;
+text-align: center;
+margin-top: 20px;
+border-top: 1px solid #444; 
+padding-top: 10px;
+font-size: 14px;
+}
+
+/* Pantallas medianas (tablets: 577px a 992px) */
+@media (max-width: 992px) and (min-width: 577px) {
+#page-head,
+.menu-horizontal {
+position: static;
+top: auto;
+}
+
+.nav-left input {
+width: 200px; /* buscador más reducido */
+}
+
+.nav-center h1 {
+font-size: 36px; /* título más pequeño */
+text-align: center;
+}
+
+.menu-horizontal .main-menu {
+flex-direction: column;
+align-items: center;
+gap: 15px;
+padding: 1rem;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.4rem;
+padding: 0.6rem 1rem;
+width: 100%;
+text-align: center;
+border-radius: 8px;
+}
+
+#footer-page {
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 20px;
+padding: 20px;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+margin: 10px 0;
+}
+
+.payment-icons,
+.social-icons {
+justify-content: center;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.footer-sub {
+margin-top: 10px;
+}
+
+#footer-page .footer-copyright {
+margin-top: 20px;
+font-size: 14px;
+border-top: 1px solid #444;
+padding-top: 10px;
+}
+  }
+
+/* Pantallas pequeñas*/
+@media (max-width: 576px) {
+#page-head,
+.menu-horizontal {
+position: static;
+top: auto;
+}
+
+nav.registro {
+display: grid;
+grid-template-areas:
+  "buscador"
+  "logo"
+  "botones";
+justify-items: center;
+gap: 10px;
+}
+
+.nav-left-wrapper {
+grid-area: buscador;
+width: 100%;
+display: flex;
+justify-content: center;
+}
+
+.nav-left input {
+width: 90vw;
+max-width: 550px;
+}
+
+.nav-center {
+grid-area: logo;
+text-align: center;
+}
+
+.nav-center h1 {
+font-size: 32px;
+}
+
+.nav-right {
+grid-area: botones;
+width: 100%;
+display: flex;
+justify-content: center;
+}
+
+.nav-right ul {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px;
+}
+
+.nav-right .boton {
+font-size: 16px;
+padding: 10px 15px;
+border-radius: 8px;
+white-space: nowrap;
+}
+
+.menu-horizontal .main-menu {
+flex-direction: column;
+align-items: center;
+gap: 12px;
+padding: 1rem 0.5rem;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.2rem;
+padding: 0.5rem 0.8rem;
+width: 100%;
+text-align: center;
+border-radius: 8px;
+}
+
+.faq {
+padding: 1rem;
+margin: 1rem;
+}
+
+#footer-page {
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 15px;
+padding: 15px;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+margin: 8px 0;
+}
+
+.payment-icons,
+.social-icons {
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+.footer-sub {
+margin-top: 10px;
+font-size: 0.9em;
+}
+
+#footer-page .footer-copyright {
+margin-top: 15px;
+font-size: 12px;
+border-top: 1px solid #444;
+padding-top: 8px;
+}
+  }

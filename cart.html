@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Carrito | Parabellum</title>
+  <link rel="stylesheet" href="cart.css">
+  <link rel="icon" href="./images/icons/icon-drag.jpg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"> 
+</head>
+<body>
+<!--Parte de arriba de la pagina, donde esta el titulo, el buscador, y los botones de log in,registro y el carrito-->
+<header id="page-head" class="fade">
+<!--Buscador de articulos-->
+<nav class="registro">
+    <div class="nav-left-wrapper">
+        <div class="nav-left">
+            <div class="searcher fade">
+                <input type="text" id="buscar" placeholder="buscar productos">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </div> 
+    </div>
+
+<!--Titulo de la pagina-->
+    <div class="nav-center fade">
+        <h1>PARABELLUM</h1>
+    </div> 
+
+<!--Botones de registro, log in y mi carrito-->        
+    <div class="nav-right fade">
+        <ul class="loading">
+            <li><a class = "boton" href="sign-in.html">Iniciar Sesión</a></li>
+            <li><a class = "boton" href="sign-up.html">Registrarse</a></li>
+            <li><a class = "boton" href="cart.html">Mi carrito</a></li>
+        </ul>
+    </div>
+</nav>
+</header>
+
+<!--menu de navegacion del contenido de la pagina-->
+<nav class="menu-horizontal">
+    <ul class="main-menu" id="menu"> 
+        <li class="home"><a href="index.html">Inicio</a></li>
+        <li class="merch"><a href="merchandising.html">Merchandising</a></li>
+        <li class="download"><a href="#info-us">Descargar Juego</a></li>  
+        <li class="about-us"><a href="">Sobre nosotros</a></li>
+        <li class="contact"><a href="contact-form.html">Contactanos</a></li>
+        <li class="FAQ"><a href="FAQ.html">Preguntas Frecuentes</a></li>
+    </ul> 
+</nav>
+
+<!--el content main donde esta el carrito de compras-->
+<main class="content-card">
+  <h2>Mi Carrito</h2>
+  <div id="cart-container">
+    <!-- Los productos se insertan con js-->
+  </div>
+  <p id="cart-total">Total: $0</p>
+  <button id="checkout-btn">Finalizar compra</button>
+</main>
+
+<!--Footer-->
+  <footer id="footer-page" class="fade"> 
+    <div class="footer-paid">
+      <p> MEDIOS DE PAGO</p>
+      <div class="payment-icons">
+        <img src="./images/icons/icons-express.png" alt="american express" width="40">
+        <img src="./images/icons/icon-visa.png" alt="visa" width="40">
+        <img src="./images/icons/icon-paypal.png" alt="paypal" width="40">
+      </div>
+    </div>
+    
+    <div class="footer-rrss">
+      <p> NUESTRAS REDES SOCIALES</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/" title="logotipo de instagram">
+          <img src="./images/icons/icon-instagram.png" alt="icono de instagram" width="30">
+        </a>
+        <a href="https://facebook.com/" target="_blank">
+          <img src="./images/icons/icon-facebook.png" alt="icono de facebook" width="30">
+        </a>
+        <a href="https://whatsapp.com/" target="_blank">
+          <img src="./images/icons/icon-whatsapp.png" alt="icono de whatsapp" width="30">
+        </a>
+        <a href="https://discord.com/" target="_blank">
+          <img src="./images/icons/icon-discord.png" alt="icono de discord" width="45">
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-sub">
+      <p> SUSCRIBITE A NUESTRO NEWSLETER! <br>
+        Recibí nuestras novedades y ofertas haciendo  
+        <a href="#">click aca</a> <br>
+      </p>
+    </div>
+
+    <div class="footer-copyright">
+      <p>&copy; 2025 arttmist. Todos los derechos reservados.</p>
+      <span class="footer-address"> Calle falsa 123, Buenos Aires</span>
+    </div>
+  </footer>
+
+  <!-- Script general -->
+  <script src="cart.js"></script>
+</body>
+</html>

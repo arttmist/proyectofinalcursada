@@ -1,0 +1,663 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Declaracion de las fuentes */
+@font-face{
+font-family:'thelastkingdom';
+src: url(./fonts/the-last-kingdom.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'vecna-bold';
+src: url(./fonts/vecna-bold.otf) format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+@font-face{
+font-family:'Montserrat-Regular';
+src: url(./fonts/Montserrat-Regular.ttf) format('truetype');
+font-weight: normal;
+font-style: normal;
+}
+
+
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: #0a0a0a;
+color: #eee;
+line-height: 1.6;
+}
+
+/*Para que cuando cargue la pagina, lo haga lentamente*/
+.fade {
+opacity: 0;
+transform: translateY(20px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Estilos para el header en general */
+#page-head {
+position: sticky;
+top:0px;
+width: 100%;
+background-color: #111;
+padding: 25px 20px;
+box-sizing: border-box;
+z-index: 1000;
+}
+
+nav.registro {
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-wrap: wrap;
+}
+
+/* Buscador de productos */
+.nav-left {
+flex: 1 1 150px;
+margin-right: 10px;
+}
+
+.nav-left-wrapper {
+display: flex;
+align-items: center;
+gap: 100px; 
+}
+
+.nav-left input {
+width: 450px;
+padding: 9px 10px;
+border-radius: 10px;
+border: none;
+font-size: 14px;
+}
+
+/*Estilos para posicionar la lupa dentro del buscador*/
+.searcher {
+position: relative;        
+display: inline-block;
+}
+
+.searcher input {
+padding: 10px 15px 10px 35px;  /* deja espacio a la izquierda para la lupa */
+font-size: 16px;
+border-radius: 8px;
+border: 1px solid #ccc;
+}
+
+.searcher i {
+position: absolute;
+left: 10px;               /* separación del borde izquierdo */
+top: 50%;                  /* centrar verticalmente */
+transform: translateY(-50%);
+color: #666;
+font-size: 16px;
+pointer-events: none;   
+
+} 
+
+
+/* Centrar el titulo al medio */
+.nav-center {
+flex: 2 1 200px;
+text-align: center;
+}
+
+
+/*Estilos para el titulo*/
+.nav-center h1 {
+color: white;
+margin: 0;
+font-size: 50px;
+font-family:vecna-bold;
+}
+
+/* Estilos para botones de log in, registro y mi carrito */
+.nav-right {
+flex: 1 1 150px;
+display: flex;
+justify-content: flex-end;
+align-items: center;
+}
+
+.nav-right ul {
+list-style: none;
+display: flex;
+gap: 0px;
+margin: 0;
+padding: 0;
+}
+
+.nav-right .boton {
+margin-left: 20px;
+background-color: #3a3f37;
+color: white;
+padding: 10px 20px;
+border-radius: 10px;
+text-decoration: none;
+font-size: 18px;
+transition: 0.3s;
+font-family:vecna-bold;
+display: inline-flex;
+align-items: center;
+line-height: 1;
+white-space: nowrap; 
+}
+
+.nav-right .boton:hover {
+    background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+}
+
+/*Estilos para el menu  */
+.menu-horizontal {
+position: sticky;
+top:100px;
+width: 100%;
+z-index: 999;
+background-color: #111;        
+border-top: 1px solid #333;    /* Línea arriba */
+border-bottom: 1px solid #333; /* Línea abajo */
+}
+
+.menu-horizontal .main-menu {
+display: flex;
+justify-content: space-evenly; 
+align-items: center;
+list-style: none;
+margin: 0;
+padding: 1rem 0;
+}
+
+.menu-horizontal .main-menu li {
+margin: 0;
+padding: 0;
+}
+
+.menu-horizontal .main-menu a {
+color: white;                   
+text-decoration: none;
+font-weight: bold;
+font-family: vecna-bold;
+font-size: 1.5rem;
+padding: 0.5rem 1rem;           
+transition: 0.5s ease;          
+}
+
+.menu-horizontal .main-menu a:hover {
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+border-radius: 10px;
+transform: scale(1.05);         
+}
+
+/*Estilos para la pagina del carrito*/
+.content-card{
+max-width: 600px;
+margin: 3rem auto;
+margin-bottom: 4rem;
+padding: 1.5rem;
+background: #111;
+color: #eee;
+border-radius: 8px;
+box-shadow: 0 0 15px rgba(248, 2, 2, 0.3);
+}
+
+h2{
+font-family: vecna-bold;
+font-size: 30px;
+text-align: center;
+}
+.cart-row {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap:1rem; /*para separar el nombre y  el -+ de la imagen en el carrito*/
+background-color: #111;
+border: none;
+border-radius: 8px;
+padding: 1rem;
+margin-bottom: 1rem;
+color: #eee;
+box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.cart-img {
+width: 80px;
+height: 80px;
+object-fit: cover;
+border-radius: 6px;
+margin-right: 1rem;
+}
+
+.cart-name {
+flex: 2;
+font-weight: bold;
+color: rgb(255, 255, 255);
+font-family: vecna-bold;
+font-size: 20px;
+}
+
+.cart-center {
+flex: 2;
+display: flex;
+flex-direction: column;
+gap: 0.5rem;
+}
+
+.cart-right {
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+justify-content: space-between;
+gap: 1rem;
+padding-left: 1rem; 
+padding-right: 2    rem;;
+}   
+
+.cart-price {
+flex: 1;
+text-align: center;
+}
+
+.cart-controls {
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+background-color: #830404   ;
+border: 1px solid #272525;
+border-radius: 6px;
+padding: 0.2rem 0.5rem;
+gap: 0.5rem;
+width: fit-content;
+}
+
+.cart-controls button {
+background-color: transparent;
+border: none;
+color:#eee;
+font-size: 1rem;
+font-weight:lighter;
+cursor: pointer;
+padding: 0;
+margin: 0;
+width: auto;
+min-width: 24px;
+height: auto;
+line-height: 1;
+text-align: center;
+}
+
+.cart-controls span {
+font-size: 0.8rem;
+font-weight: bold;
+color: #fff;
+min-width: 24px;
+text-align: center;
+}
+
+
+.remove-btn {
+background: none;
+border: none;
+color: #b40808;
+font-size: 0.95rem;
+font-family: vecna-bold;
+cursor: pointer;
+text-decoration: none;      
+padding: 0;
+margin: 0;
+}
+
+.remove-btn:hover {
+text-decoration: underline; 
+}
+
+#cart-total {
+font-size: 1.5rem;
+font-family: vecna-bold;
+text-align: right;
+margin: 2rem;
+color: #b40808;
+font-weight: bold;
+}
+
+#checkout-btn {
+display: block;
+width: 100%;
+text-align: center;
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+color: #fff;
+border: none;
+padding: 0.6rem 1.2rem;
+font-size: 1.5rem;
+font-family: vecna-bold;
+border-radius: 6px;
+cursor: pointer;
+margin-top: 1rem;
+transition: background-color 0.3s ease;
+}
+
+#checkout-btn:hover {
+color: #a79f9f;
+}
+
+/*Estilos para el footer*/
+#footer-page{
+display: flex;                 
+justify-content: space-between; 
+align-items: flex-start;       
+flex-wrap: wrap;               
+padding: 20px;
+background-color: rgb(20,20,20);
+color: white;
+font-family: vecna-bold;
+font-size: 1.2em;
+}
+
+#footer-page > div {
+flex: 1 1 30%;   
+margin: 10px;
+}
+
+
+.payment-icons{
+display: flex;            
+gap: 20px;                
+justify-content: flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons{
+display: flex;           
+gap: 20px;                
+justify-content:flex-start; 
+align-items: center;
+flex-wrap: wrap;          
+margin-top: 10px;
+}
+
+.social-icons img {
+filter: brightness(0) invert(1);    
+transition: 0.3s ease;
+}
+
+.footer-sub a{
+color:#b40808;
+text-decoration:underline;
+}
+
+#footer-page .footer-copyright {
+flex: 1 1 100%;
+text-align: center;
+margin-top: 20px;
+border-top: 1px solid #444; 
+padding-top: 10px;
+font-size: 14px;
+}
+
+/*Media Queries*/
+/*Pantallas pequeñas*/
+@media (max-width: 576px) {
+nav.registro {
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.nav-left input {
+width: 100%;
+font-size: 14px;
+}
+
+.nav-left-wrapper {
+gap: 20px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.nav-center {
+flex: 1 1 100%;
+text-align: center;
+}
+
+.nav-center h1 {
+font-size: 28px;
+margin-bottom: 10px;
+}
+
+.nav-right {
+flex: 1 1 100%;
+justify-content: center;
+}
+
+.nav-right ul {
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px;
+}
+
+.nav-right .boton {
+font-size: 14px;
+padding: 8px 12px;
+margin-left: 0;
+}
+
+.nav-left-wrapper {
+gap: 20px; 
+flex-direction: column;
+align-items: stretch;
+}
+
+.nav-center h1 {
+font-size: 28px; 
+}
+
+.nav-right {
+justify-content: center;
+margin-top: 10px;
+}
+
+.nav-right .boton {
+padding: 8px 12px;
+font-size: 14px;
+margin-left: 10px;
+}
+
+.menu-horizontal .main-menu {
+flex-direction: column;
+gap: 10px;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.2rem;
+padding: 0.5rem;
+}
+
+.cart-row {
+flex-direction: column;
+align-items: flex-start;
+}
+
+.cart-img {
+width: 60px;
+height: 60px;
+}
+
+.cart-name {
+font-size: 16px;
+}
+
+#footer-page {
+flex-direction: column;
+text-align: center;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+margin: 5px 0;
+}
+
+.payment-icons,
+.social-icons {
+justify-content: center; 
+text-align: center;
+}
+
+.footer-sub,
+.payment-icons-title,
+.social-icons-title {
+width: 100%;
+text-align: center;
+margin-bottom: 10px;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+text-align: center;
+}
+
+#footer-page .footer-copyright {
+text-align: center;
+}
+  }
+    
+/*Pantallas medianas*/
+@media (min-width: 577px) and (max-width: 992px) {
+
+nav.registro {
+flex-wrap: wrap;
+gap: 10px;
+}
+
+.nav-left input {
+width: 945px;
+font-size: 14px;
+}
+
+.nav-left-wrapper {
+gap: 20px;
+flex-wrap: wrap;
+justify-content: center;
+}
+
+.nav-center {
+flex: 1 1 100%;
+text-align: center;
+}
+
+.nav-center h1 {
+font-size: 28px;
+margin-bottom: 10px;
+}
+
+.nav-right {
+flex: 1 1 100%;
+justify-content: center;
+}
+
+.nav-right ul {
+flex-wrap: wrap;
+justify-content: center;
+gap: 10px;
+}
+
+.nav-right .boton {
+font-size: 14px;
+padding: 8px 12px;
+margin-left: 0;
+}
+
+.nav-center h1 {
+font-size: 36px;
+}
+
+.nav-right .boton {
+padding: 8px 16px;
+font-size: 16px;
+}
+
+.menu-horizontal .main-menu {
+flex-wrap: wrap;
+gap: 15px;
+}
+
+.menu-horizontal .main-menu a {
+font-size: 1.3rem;
+}
+
+.cart-row {
+flex-direction: row;
+gap: 0.5rem;
+}
+
+.cart-img {
+width: 70px;
+height: 70px;
+}
+
+.cart-name {
+font-size: 18px;
+}
+
+#footer-page {
+flex-wrap: wrap;
+justify-content: center;
+}
+
+#footer-page > div {
+flex: 1 1 45%;
+text-align: center;
+}
+
+.payment-icons,
+.social-icons {
+justify-content: center; 
+text-align: center;
+}
+
+.footer-sub,
+.payment-icons-title,
+.social-icons-title {
+width: 100%;
+text-align: center;
+margin-bottom: 10px;
+}
+
+#footer-page > div {
+flex: 1 1 100%;
+text-align: center;
+}
+
+#footer-page .footer-copyright {
+text-align: center;
+}
+  }
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,162 @@
+body {
+font-family: vecna-bold;
+background: linear-gradient(135deg, #6d0c0c, #19191a);
+min-height: 100vh;
+display: flex;
+align-items: center;
+justify-content: center;
+margin: 0px;
+opacity: 0;           /* Animación de entrada */
+animation: fadeInAnimation 3s ease forwards;
+}
+
+@keyframes fadeInAnimation {
+to {
+opacity: 1;
+}
+}
+
+@font-face {
+font-family: 'vecna-bold';
+src: url(./fonts/vecna-bold.otf) format('opentype');
+font-weight: normal;
+font-style: normal;
+}
+
+.container {
+background: rgba(17, 17, 17, 0.55);
+backdrop-filter: blur(10px);
+padding: 10px 30px;
+width: 100%;
+max-width: 380px;
+border-radius: 20px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+display: flex;
+flex-direction: column;
+align-items: stretch;
+box-sizing: border-box;
+}
+
+.container h1 {
+text-align: center;
+margin-bottom: 20px;
+color: #fffcfc;
+}
+
+.container p {
+text-align: center;
+margin-top: 15px;
+color: #ffffff;
+font-size: 14px;
+}
+
+.login {
+display: flex;
+flex-direction: column;
+gap: 10px;
+width: 100%;
+}
+
+.login label {
+font-size: 14px;
+margin-bottom: 0;
+color: #ffffff;
+line-height: 1.2;
+}
+
+.field {
+display: flex;
+flex-direction: column;
+gap: 4px; /* espacio entre label e input */
+}
+
+.login input {
+width: 100%;
+padding: 8px;
+border: none;
+border-radius: 12px;
+background-color: rgba(255,255,255,0.9);
+box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+outline: none;
+transition: 0.3s;
+}
+
+.login button {
+width: 105%;
+padding: 9px;
+margin-top: 25px;
+border-radius: 12px;
+border: none;
+background: linear-gradient(135deg, rgb(17, 17, 17) 0%, rgb(112, 7, 7) 50%, rgb(19, 18, 18) 100%);
+color: white;
+font-family: vecna-bold;
+font-size: 17px;
+cursor: pointer;
+transition: background 0.3s;
+}
+
+.login button:hover {
+background-color: #b81e1e;
+}
+
+.recovery-link:hover {
+text-decoration: underline;
+}
+a {
+color: #b40808;
+text-decoration: none;
+}
+
+p a:hover {
+text-decoration: underline;
+}
+
+/*Media Queries disenio responsive*/
+/* Pantallas medianas (768px) */
+@media (max-width: 992px) {
+.container {
+max-width: 320px;   
+padding: 10px 20px;
+}
+
+.login button {
+width: 105%;       
+font-size: 16px;
+}
+
+.container p {
+font-size: 13px;
+}
+}
+
+/* Pantallas pequeñas (576px) */
+@media (max-width: 576px) {
+body {
+flex-direction: column;
+padding: 20px;          
+}
+
+.container {
+max-width: 80%;        
+padding: 40px;
+border-radius: 15px;
+}
+
+.container h1 {
+font-size: 30px;       
+}
+
+.login input {
+padding: 10px;         
+font-size: 15px;
+}
+
+.login button {
+font-size: 15px;
+padding: 10px;
+}
+
+.container p {
+font-size: 15px;
+}
+}
